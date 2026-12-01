@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f8f5ef;
+    color: #242321;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f8f5ef;
+    color: #242321;
+  }
+
+  ::selection {
+    background-color: #b66a4a;
+    color: #ffffff;
+  }
+}
+
+#section-achat-qrcode {
+  scroll-margin-top: 6rem;
+}
