@@ -369,7 +369,7 @@ export function SuperAdminApprovalsPage(): JSX.Element {
           {[
             { label: "Connexion Admin", path: ADMIN_ROUTES.login },
             { label: "Inscription Admin", path: ADMIN_ROUTES.register },
-            { label: "Portail Super Admin", path: SUPER_ADMIN_ROUTES.approvals },
+            { label: "Portail Super Admin (lien privé)", path: SUPER_ADMIN_ROUTES.login },
           ].map((item) => (
             <div
               key={item.path}

@@ -40,7 +40,7 @@ export const INITIAL_PRODUCTS: ProductDTO[] = [
     slug: "tableau-relief-terres-imerina",
     description:
       "Composition murale contemporaine réalisée à la main dans nos ateliers partenaires d'Antananarivo. Ce tableau marie des enduits d'argile ocre et terracotta extraits des collines de l'Imerina à un tressage subtil de raphia naturel.\n\nChaque relief capte la lumière rasante du jour et apporte une présence minérale, apaisante et singulière à votre intérieur. Encadrement sur mesure en palissandre issu de filières responsables.",
-    price: "480 000 Ar",
+    price: "96 €",
     categoryId: "cat-tableaux",
     category: {
       id: "cat-tableaux",
@@ -65,7 +65,7 @@ export const INITIAL_PRODUCTS: ProductDTO[] = [
     slug: "tableau-tisse-horizon-indigo-raphia",
     description:
       "Dialogue de textures entre le raphia brut des côtes orientales et une teinture végétale profonde aux nuances charbon et indigo sauvage.\n\nConçue comme une pièce maîtresse d'architecture intérieure, cette œuvre célèbre la patience du geste textile malgache réinterprété dans une écriture résolument minimaliste.",
-    price: "420 000 Ar",
+    price: "84 €",
     categoryId: "cat-tableaux",
     category: {
       id: "cat-tableaux",
@@ -90,7 +90,7 @@ export const INITIAL_PRODUCTS: ProductDTO[] = [
     slug: "pot-sculptural-ambohimanga",
     description:
       "Grand pot décoratif façonné à la main sans tour mécanique, poli au galet de rivière puis fumé selon la tradition céramique des Hautes Terres.\n\nSon col est délicatement incisé de motifs géométriques inspirés de l'art Zafimaniry. Idéal seul sur une console, un socle minéral ou garni de branches séchées.",
-    price: "260 000 Ar",
+    price: "52 €",
     categoryId: "cat-pots",
     category: {
       id: "cat-pots",
@@ -114,7 +114,7 @@ export const INITIAL_PRODUCTS: ProductDTO[] = [
     slug: "duo-amphores-sable-du-sud",
     description:
       "Ensemble harmonieux de deux amphores décoratives aux galbes organiques et à la finition mate veloutée rappelant les dunes dorées du Grand Sud malgache.\n\nLeur silhouette intemporelle s'intègre aussi bien dans un salon contemporain épuré que dans une demeure de caractère.",
-    price: "340 000 Ar",
+    price: "68 €",
     categoryId: "cat-pots",
     category: {
       id: "cat-pots",
@@ -138,7 +138,7 @@ export const INITIAL_PRODUCTS: ProductDTO[] = [
     slug: "vase-ceremoniel-vakinankaratra",
     description:
       "Pièce unique actuellement en sortie de cuisson dans notre atelier d'Antsirabe. Ce brouillon illustre le fonctionnement du statut non publié dans l'espace administrateur.",
-    price: "290 000 Ar",
+    price: "58 €",
     categoryId: "cat-pots",
     category: {
       id: "cat-pots",

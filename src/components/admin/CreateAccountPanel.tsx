@@ -74,9 +74,10 @@ export function CreateAccountPanel({
             Créer un compte administrateur
           </h2>
           <p className="mt-1 text-xs text-marron/75">
-            Le compte est pré-approuvé. Un code de confirmation est envoyé à
-            l&apos;email saisi : la personne le valide sur la page de création
-            de compte, puis se connecte.
+            Un code de confirmation est envoyé à l&apos;email saisi. Après
+            confirmation, le compte reste « en attente » : vous devez
+            l&apos;approuver ci-dessous avant que la personne puisse se
+            connecter.
           </p>
         </div>
         <button

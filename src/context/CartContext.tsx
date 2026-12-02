@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { formatAriary, parsePrice } from "../lib/price";
+import { formatEuro, parsePrice } from "../lib/price";
 import type { CartItem, ProductDTO } from "../types";
 
 const STORAGE_KEY = "carnet.panier.v1";
@@ -16,7 +16,7 @@ export const MAX_QUANTITY_PER_ITEM = 99;
 interface CartContextValue {
   items: CartItem[];
   itemCount: number;
-  /** Total des articles dont le prix est connu (en Ariary). */
+  /** Total des articles dont le prix est connu (en euros). */
   total: number;
   totalLabel: string;
   /** Nombre d'articles « prix sur demande », exclus du total. */
@@ -147,7 +147,7 @@ export function CartProvider({ children }: { children: ReactNode }): JSX.Element
       items,
       itemCount,
       total,
-      totalLabel: formatAriary(total),
+      totalLabel: formatEuro(total),
       unpricedCount,
       addItem,
       setQuantity,

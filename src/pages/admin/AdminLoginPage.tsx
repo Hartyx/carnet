@@ -58,16 +58,6 @@ export function AdminLoginPage(): JSX.Element {
                     CarnetAdmin2026!
                   </code>
                 </p>
-                <p>
-                  • Super Admin :{" "}
-                  <code className="font-mono font-semibold">
-                    superadmin@carnet-madagascar.com
-                  </code>{" "}
-                  /{" "}
-                  <code className="font-mono font-semibold">
-                    CarnetSuper2026!
-                  </code>
-                </p>
               </div>
             </div>
           )}

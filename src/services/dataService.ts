@@ -1,4 +1,5 @@
 import { deleteSupabaseImageIfApplicable } from "../lib/imageOptimizer";
+import { formatEuro, parsePrice } from "../lib/price";
 import { slugify } from "../lib/slug";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { logActivity, recordTransaction } from "./activityService";
@@ -37,7 +38,14 @@ function readLocalCategories(): CategoryDTO[] {
 }
 
 function normalizeLocalProduct(p: ProductDTO): ProductDTO {
-  return { ...p, isSold: Boolean(p.isSold), soldAt: p.soldAt ?? null };
+  // Anciens prix en Ariary : conversion automatique en euros
+  const parsed = /\bar\b/i.test(p.price ?? "") ? parsePrice(p.price) : null;
+  return {
+    ...p,
+    price: parsed !== null ? formatEuro(parsed) : p.price,
+    isSold: Boolean(p.isSold),
+    soldAt: p.soldAt ?? null,
+  };
 }
 
 function readLocalProducts(): ProductDTO[] {
@@ -636,6 +644,46 @@ export async function updateProduct(
     });
   }
 
+  return updated;
+}
+
+export async function updateProductDescription(
+  id: string,
+  rawDescription: string
+): Promise<ProductDTO> {
+  const description = rawDescription.trim();
+  if (description.length < 10) {
+    throw new Error("La description doit contenir au moins 10 caractères.");
+  }
+  const previous = await getAdminProductById(id);
+  if (!previous) throw new Error("Produit introuvable.");
+
+  let updated: ProductDTO;
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from("products")
+      .update({ description })
+      .eq("id", id)
+      .select(PRODUCT_SELECT)
+      .single();
+    if (error || !data) {
+      throw new Error(error?.message ?? "Impossible d'enregistrer la description.");
+    }
+    updated = mapSupabaseProduct(data as unknown as SupabaseProductRow);
+  } else {
+    updated = { ...previous, description, updatedAt: new Date().toISOString() };
+    writeLocalProducts(
+      readLocalProducts().map((p) => (p.id === id ? updated : p))
+    );
+  }
+
+  await logActivity({
+    action: "product_updated",
+    entityType: "product",
+    entityId: id,
+    entityLabel: updated.name,
+    details: "Description modifiée par le Super Admin",
+  });
   return updated;
 }
 

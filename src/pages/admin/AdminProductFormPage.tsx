@@ -13,6 +13,7 @@ import {
 import { ImageUploader } from "../../components/admin/ImageUploader";
 import { ConfirmDialog } from "../../components/admin/ConfirmDialog";
 import { ADMIN_ROUTES } from "../../lib/routes";
+import { normalizeEuroInput, priceToInputValue } from "../../lib/price";
 import { generateSlug } from "../../lib/slug";
 import {
   createProduct,
@@ -73,7 +74,7 @@ export function AdminProductFormPage(): JSX.Element {
           setName(existing.name);
           setSlug(existing.slug);
           setSlugManuallyEdited(true);
-          setPrice(existing.price);
+          setPrice(priceToInputValue(existing.price));
           setCategoryName(existing.category.name);
           setSold(existing.isSold);
           setDescription(existing.description);
@@ -109,6 +110,15 @@ export function AdminProductFormPage(): JSX.Element {
       return;
     }
 
+    const normalizedPrice = normalizeEuroInput(price);
+    if (normalizedPrice === null) {
+      setFeedback({
+        type: "error",
+        text: "Le prix doit être un montant en euros (ex. : 65 ou 65,50).",
+      });
+      return;
+    }
+
     if (categoryName.trim().length < 2) {
       setFeedback({
         type: "error",
@@ -130,7 +140,7 @@ export function AdminProductFormPage(): JSX.Element {
       const payload = {
         name: name.trim(),
         slug: slug.trim() || generateSlug(name),
-        price: price.trim(),
+        price: normalizedPrice,
         description: description.trim(),
         dimensions: dimensions.trim(),
         materials: materials.trim(),
@@ -288,19 +298,25 @@ export function AdminProductFormPage(): JSX.Element {
                 htmlFor="price"
                 className="block text-xs font-semibold uppercase tracking-[0.12em] text-marron"
               >
-                Prix du produit (saisie manuelle)
+                Prix en euros (€)
               </label>
-              <input
-                id="price"
-                type="text"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                placeholder="Ex. : 480 000 Ar ou 65 €"
-                className="mt-2 w-full rounded-lg border border-beige bg-creme/30 px-4 py-3 text-sm font-medium text-noir focus:border-terracotta focus:bg-white focus:outline-none"
-              />
+              <div className="relative mt-2">
+                <input
+                  id="price"
+                  type="text"
+                  inputMode="decimal"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  placeholder="Ex. : 65 ou 65,50"
+                  className="w-full rounded-lg border border-beige bg-creme/30 py-3 pl-4 pr-10 text-sm font-medium text-noir focus:border-terracotta focus:bg-white focus:outline-none"
+                />
+                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-marron">
+                  €
+                </span>
+              </div>
               <p className="mt-1 text-[11px] text-marron/65">
-                Affiché sur le catalogue public et la fiche produit (laissez
-                vide pour afficher « Prix sur demande »).
+                Montant en euros, affiché sur le catalogue public et la fiche
+                produit (laissez vide pour afficher « Prix sur demande »).
               </p>
             </div>
 

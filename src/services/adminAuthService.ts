@@ -113,6 +113,9 @@ function generateSixDigitCode(): string {
 const ALREADY_USED_MESSAGE =
   "Cet email est déjà utilisé : un compte existe déjà avec cette adresse. Connectez-vous ou utilisez « Mot de passe oublié ».";
 
+const SUPER_ADMIN_USE_PRIVATE_LINK =
+  "Ce compte est un compte Super Administrateur : il n'a pas accès à l'espace administrateur. Utilisez votre lien d'accès privé Super Admin.";
+
 const AUTH_NOTICE_KEY = "carnet_auth_notice";
 
 /** Message à afficher sur la page de connexion après un retour (ex. Google) refusé. */
@@ -315,6 +318,11 @@ async function finalizeSupabaseSignIn(
     };
   }
 
+  if (!requireSuperAdmin && profile.role === "super_admin") {
+    await supabase.auth.signOut();
+    return { error: SUPER_ADMIN_USE_PRIVATE_LINK };
+  }
+
   setCurrentActor(profile);
   await logActivity({
     action: "login",
@@ -403,6 +411,10 @@ export async function signInAdminAccount(
       error:
         "Accès refusé : cet espace est strictement réservé au Super Administrateur.",
     };
+  }
+
+  if (!requireSuperAdmin && match.role === "super_admin") {
+    return { error: SUPER_ADMIN_USE_PRIVATE_LINK };
   }
 
   sessionStorage.setItem(SESSION_ADMIN_ID_KEY, match.id);
@@ -660,7 +672,7 @@ export async function verifyAdminSignupCode(
     return {
       success: true,
       autoApprovedSuperAdmin: isAutoSuper,
-      preApproved: profileRow?.status === "approved",
+      preApproved: profileRow?.status === "approved" && !isAutoSuper,
     };
   }
 
@@ -706,7 +718,7 @@ export async function verifyAdminSignupCode(
     : {
         ...target,
         emailVerified: true,
-        role: !hasSuperAdmin ? "super_admin" : "admin",
+        role: !hasSuperAdmin ? "super_admin" : target.role,
         status: !hasSuperAdmin ? "approved" : "pending",
         approvedAt: !hasSuperAdmin ? new Date().toISOString() : null,
         updatedAt: new Date().toISOString(),
@@ -1201,6 +1213,10 @@ export async function verifyLoginCode(
     };
   }
 
+  if (!requireSuperAdmin && account.role === "super_admin") {
+    return { error: SUPER_ADMIN_USE_PRIVATE_LINK };
+  }
+
   writeLocalOtps(otps.filter((o) => !(o.email === email && o.purpose === "login")));
   sessionStorage.setItem(SESSION_ADMIN_ID_KEY, account.id);
   const profile = stripPassword(account);
@@ -1288,20 +1304,14 @@ export async function createAdminAccountBySuperAdmin(input: {
       return { success: false, error: ALREADY_USED_MESSAGE };
     }
 
-    const { error: updErr } = await supabase
-      .from("admin_profiles")
-      .update({
-        role: input.role,
-        status: "approved",
-        approved_by: input.superAdminId,
-        approved_at: new Date().toISOString(),
-      })
-      .eq("id", data.user.id);
-    if (updErr) {
-      return {
-        success: false,
-        error: `Compte créé mais non approuvé automatiquement : ${updErr.message}`,
-      };
+    // Le compte reste « en attente » : après confirmation de l'email par code,
+    // il devra être approuvé par un Super Admin avant toute connexion.
+    // Le rôle souhaité est mémorisé (sans effet tant que le compte n'est pas approuvé).
+    if (input.role === "super_admin") {
+      await supabase
+        .from("admin_profiles")
+        .update({ role: input.role })
+        .eq("id", data.user.id);
     }
 
     await logActivity({
@@ -1309,7 +1319,7 @@ export async function createAdminAccountBySuperAdmin(input: {
       entityType: "account",
       entityId: data.user.id,
       entityLabel: email,
-      details: `Compte ${input.role === "super_admin" ? "Super Admin" : "Admin"} créé et pré-approuvé — code de confirmation envoyé par email`,
+      details: `Compte ${input.role === "super_admin" ? "Super Admin" : "Admin"} créé — code de confirmation envoyé par email, en attente d'approbation après confirmation`,
     });
     return { success: true, email };
   }
@@ -1324,9 +1334,9 @@ export async function createAdminAccountBySuperAdmin(input: {
     email,
     fullName: cleanName,
     role: input.role,
-    status: "approved",
+    status: "pending",
     emailVerified: false,
-    approvedAt: now,
+    approvedAt: null,
     createdAt: now,
     updatedAt: now,
     password: input.password,
@@ -1346,7 +1356,7 @@ export async function createAdminAccountBySuperAdmin(input: {
     entityType: "account",
     entityId: created.id,
     entityLabel: email,
-    details: `Compte ${input.role === "super_admin" ? "Super Admin" : "Admin"} créé et pré-approuvé — code de confirmation envoyé par email`,
+    details: `Compte ${input.role === "super_admin" ? "Super Admin" : "Admin"} créé — code de confirmation envoyé par email, en attente d'approbation après confirmation`,
   });
   return { success: true, email, demoConfirmationCode: delivery.demoCode };
 }

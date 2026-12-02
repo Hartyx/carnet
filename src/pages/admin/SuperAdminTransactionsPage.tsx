@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SuperAdminTabs } from "../../components/admin/SuperAdminTabs";
 import { formatDateTime } from "../../lib/activityLabels";
-import { formatAriary } from "../../lib/price";
+import { formatEuro } from "../../lib/price";
 import { listTransactions } from "../../services/activityService";
 import type { TransactionDTO } from "../../types";
 
@@ -103,7 +103,7 @@ export function SuperAdminTransactionsPage(): JSX.Element {
             </span>
           </div>
           <p className="mt-3 font-serif text-3xl font-semibold text-noir">
-            {formatAriary(stats.netRevenue)}
+            {formatEuro(stats.netRevenue)}
           </p>
           <p className="mt-1 text-[11px] text-marron/60">
             Ventes avec un prix chiffré, ventes annulées déduites.

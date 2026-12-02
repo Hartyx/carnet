@@ -549,3 +549,13 @@ create policy "Ecriture des transactions par admins"
   on public.transactions for insert
   to authenticated
   with check (actor_id = auth.uid() and public.is_approved_admin());
+
+-- =============================================================================
+-- 8. Prix en EUROS : conversion des anciens prix en Ariary (« 480 000 Ar » -> « 96 € », 1 € ≈ 5 000 Ar)
+-- =============================================================================
+update public.products
+set price = round(regexp_replace(price, '[^0-9]', '', 'g')::numeric / 5000)::text || ' €'
+where price ~* '(^|[^a-z])ar([^a-z]|$)'
+  and regexp_replace(price, '[^0-9]', '', 'g') <> '';
+
+update public.products set price = '96 €' where slug = 'tableau-relief-terres-imerina' and price !~ '€';

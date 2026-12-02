@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
-import { History, Receipt, ShieldCheck } from "lucide-react";
+import { FileText, History, Receipt, ShieldCheck } from "lucide-react";
 import { SUPER_ADMIN_ROUTES } from "../../lib/routes";
 
 const TABS = [
   { to: SUPER_ADMIN_ROUTES.approvals, label: "Comptes", icon: ShieldCheck },
+  { to: SUPER_ADMIN_ROUTES.descriptions, label: "Descriptions", icon: FileText },
   { to: SUPER_ADMIN_ROUTES.history, label: "Historique d'activité", icon: History },
   { to: SUPER_ADMIN_ROUTES.transactions, label: "Transactions", icon: Receipt },
 ] as const;

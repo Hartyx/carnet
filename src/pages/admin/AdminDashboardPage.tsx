@@ -8,13 +8,11 @@ import {
   Settings,
   Star,
 } from "lucide-react";
-import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
-import { useAuth } from "../../context/AuthContext";
+import { ADMIN_ROUTES } from "../../lib/routes";
 import { listAdminProducts } from "../../services/dataService";
 import type { ProductDTO } from "../../types";
 
 export function AdminDashboardPage(): JSX.Element {
-  const { isSuperAdmin } = useAuth();
   const [products, setProducts] = useState<ProductDTO[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -151,26 +149,6 @@ export function AdminDashboardPage(): JSX.Element {
           </p>
         </Link>
       </div>
-
-      {isSuperAdmin && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50/70 p-5 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-amber-900">
-              Super Administration
-            </p>
-            <p className="mt-1 text-sm text-amber-950">
-              Consultez les demandes de création de comptes administrateurs en
-              attente de votre approbation.
-            </p>
-          </div>
-          <Link
-            to={SUPER_ADMIN_ROUTES.approvals}
-            className="shrink-0 rounded-lg bg-noir px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-creme hover:bg-marron"
-          >
-            Gérer les habilitations →
-          </Link>
-        </div>
-      )}
 
       {/* Derniers produits */}
       <div className="overflow-hidden rounded-xl border border-beige bg-white shadow-card">

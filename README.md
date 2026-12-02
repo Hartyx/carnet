@@ -112,3 +112,11 @@ Relancez `npm run dev` : créez votre premier compte sur `/atelier-prive-k9m4/cr
 - **Déconnexion** : une alerte de confirmation s'affiche avant de quitter.
 
 > Base Supabase existante : relancez `supabase/schema.sql` (section 7, idempotente) pour ajouter `is_sold`, `activity_logs` et `transactions`.
+
+
+## Mise à jour : espaces séparés, approbation, euros, descriptions
+
+- **Espaces séparés** : l'espace Admin (catalogue) et l'espace Super Admin (comptes, descriptions, historique, transactions) ont chacun leur menu et leur mise en page. Aucun lien ni bouton ne mène au Super Admin : la connexion se fait uniquement via le **lien privé** `/direction-carnet-x7v2/connexion` (modifiable dans `.env`). Un compte Super Admin ne peut pas se connecter par la page Admin, et inversement.
+- **Approbation obligatoire** : après la confirmation de l'email par code, tout compte (créé par lui-même ou par un Super Admin) reste « en attente » jusqu'à l'approbation du Super Admin.
+- **Prix en euros (€)** : saisie `65` ou `65,50`, affichée « 65 € ». Les anciens prix en Ariary sont convertis automatiquement (1 € ≈ 5 000 Ar) ; pour Supabase, relancez la section 8 de `supabase/schema.sql`.
+- **Descriptions** : le Super Admin modifie la description de chaque produit depuis l'onglet « Descriptions » (action enregistrée dans l'historique).

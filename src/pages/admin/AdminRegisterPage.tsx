@@ -13,7 +13,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { OtpCodeInput } from "../../components/admin/OtpCodeInput";
-import { ADMIN_ROUTES } from "../../lib/routes";
+import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
 import {
   initiateAdminSignup,
   resendSignupConfirmationCode,
@@ -470,7 +470,11 @@ export function AdminRegisterPage(): JSX.Element {
               )}
 
               <Link
-                to={ADMIN_ROUTES.login}
+                to={
+                  autoApprovedSuperAdmin
+                    ? SUPER_ADMIN_ROUTES.login
+                    : ADMIN_ROUTES.login
+                }
                 className="mt-7 inline-flex w-full items-center justify-center rounded-lg bg-noir px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-creme transition-colors hover:bg-marron"
               >
                 Aller à la page de connexion

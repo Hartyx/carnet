@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ExternalLink,
-  History,
   LayoutDashboard,
-  Receipt,
   Package,
   PlusCircle,
   Settings,
-  ShieldCheck,
   X,
 } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
-import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
-import { listAllAdminProfiles } from "../../services/adminAuthService";
+import { ADMIN_ROUTES } from "../../lib/routes";
 
 interface AdminSidebarProps {
   mobileOpen: boolean;
@@ -52,20 +46,6 @@ export function AdminSidebar({
   onCloseMobile,
 }: AdminSidebarProps): JSX.Element {
   const { pathname } = useLocation();
-  const { isSuperAdmin } = useAuth();
-  const [pendingCount, setPendingCount] = useState(0);
-
-  useEffect(() => {
-    if (!isSuperAdmin) return;
-    void listAllAdminProfiles()
-      .then((all) => {
-        setPendingCount(
-          all.filter((p) => p.status === "pending" && p.emailVerified).length
-        );
-      })
-      .catch(() => {});
-  }, [isSuperAdmin, pathname]);
-
   const isLinkActive = (to: string, exact: boolean): boolean => {
     if (exact) return pathname === to;
     if (to === ADMIN_ROUTES.products && pathname === ADMIN_ROUTES.productNew) {
@@ -122,58 +102,6 @@ export function AdminSidebar({
             );
           })}
 
-          {isSuperAdmin && (
-            <div className="mt-5 border-t border-white/10 pt-4">
-              <p className="px-4 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-beige/50">
-                Direction &amp; Sécurité
-              </p>
-              <div className="space-y-1.5">
-                <Link
-                  to={SUPER_ADMIN_ROUTES.approvals}
-                  onClick={onCloseMobile}
-                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                    pathname === SUPER_ADMIN_ROUTES.approvals
-                      ? "bg-amber-600 text-white"
-                      : "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 hover:text-white"
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    <ShieldCheck className="h-4 w-4 shrink-0" />
-                    <span>Comptes &amp; habilitations</span>
-                  </span>
-                  {pendingCount > 0 && (
-                    <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-terracotta px-1.5 text-[11px] font-bold text-white">
-                      {pendingCount}
-                    </span>
-                  )}
-                </Link>
-                <Link
-                  to={SUPER_ADMIN_ROUTES.history}
-                  onClick={onCloseMobile}
-                  className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                    pathname === SUPER_ADMIN_ROUTES.history
-                      ? "bg-amber-600 text-white"
-                      : "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 hover:text-white"
-                  }`}
-                >
-                  <History className="h-4 w-4 shrink-0" />
-                  <span>Historique d&apos;activité</span>
-                </Link>
-                <Link
-                  to={SUPER_ADMIN_ROUTES.transactions}
-                  onClick={onCloseMobile}
-                  className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                    pathname === SUPER_ADMIN_ROUTES.transactions
-                      ? "bg-amber-600 text-white"
-                      : "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 hover:text-white"
-                  }`}
-                >
-                  <Receipt className="h-4 w-4 shrink-0" />
-                  <span>Transactions</span>
-                </Link>
-              </div>
-            </div>
-          )}
         </nav>
       </div>
 

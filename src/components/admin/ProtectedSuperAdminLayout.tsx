@@ -3,7 +3,7 @@ import { Link, Navigate, Outlet } from "react-router-dom";
 import { ArrowLeft, Loader2, ShieldAlert } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
-import { AdminSidebar } from "./AdminSidebar";
+import { SuperAdminSidebar } from "./SuperAdminSidebar";
 import { AdminNavbar } from "./AdminNavbar";
 
 export function ProtectedSuperAdminLayout(): JSX.Element {
@@ -48,7 +48,7 @@ export function ProtectedSuperAdminLayout(): JSX.Element {
 
   return (
     <div className="min-h-screen bg-creme">
-      <AdminSidebar
+      <SuperAdminSidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />

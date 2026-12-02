@@ -4,7 +4,7 @@ import { Minus, MessageCircle, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { QRCodeDisplay } from "../../components/public/QRCodeDisplay";
 import { MAX_QUANTITY_PER_ITEM, useCart } from "../../context/CartContext";
 import { useStoreSettings } from "../../context/StoreContext";
-import { formatAriary, parsePrice } from "../../lib/price";
+import { formatEuro, parsePrice } from "../../lib/price";
 import { buildCartWhatsAppMessage, buildWhatsAppUrl } from "../../lib/whatsapp";
 
 export function CartPage(): JSX.Element {
@@ -148,7 +148,7 @@ export function CartPage(): JSX.Element {
                         </div>
                         <p className="font-serif text-lg font-semibold text-terracotta">
                           {unit !== null
-                            ? formatAriary(unit * item.quantity)
+                            ? formatEuro(unit * item.quantity)
                             : "—"}
                         </p>
                       </div>

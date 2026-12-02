@@ -49,7 +49,7 @@ export function AdminNavbar({
         </button>
 
         <span className="text-xs font-medium uppercase tracking-[0.16em] text-marron/70">
-          Espace privé CARNET
+          {isSuperAdmin ? "Espace Super Administrateur" : "Espace privé CARNET"}
         </span>
 
         {isSuperAdmin && (

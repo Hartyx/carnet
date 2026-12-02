@@ -98,7 +98,7 @@ export interface CartItem {
   productId: string;
   slug: string;
   name: string;
-  /** Prix tel que saisi par l'administrateur (ex. « 480 000 Ar »). */
+  /** Prix tel que saisi par l'administrateur (ex. « 65 € »). */
   price: string;
   image: string;
   categoryName: string;
