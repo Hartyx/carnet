@@ -352,7 +352,7 @@ export function AdminRegisterPage(): JSX.Element {
                 <div>
                   <p className="mb-4 text-center text-xs leading-relaxed text-marron/80">
                     Saisissez le code à 6 chiffres reçu dans votre boîte de
-                    réception pour confirmer que cette adresse email existe et
+                    réception ou cliquer le lien "confirm email" pour confirmer que cette adresse email existe et
                     vous appartient.
                   </p>
                   <OtpCodeInput
