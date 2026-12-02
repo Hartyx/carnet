@@ -19,6 +19,12 @@ export function HomePage(): JSX.Element {
   const [featuredProducts, setFeaturedProducts] = useState<ProductDTO[]>([]);
 
   useEffect(() => {
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", settings.siteDescription);
+  }, [settings.siteDescription]);
+
+  useEffect(() => {
     document.title = "CARNET — Art & Peinture | Décoration artisanale malgache";
     void Promise.all([listPublicCategories(), listFeaturedProducts(4)]).then(
       ([cats, featured]) => {

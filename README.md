@@ -120,3 +120,12 @@ Relancez `npm run dev` : créez votre premier compte sur `/atelier-prive-k9m4/cr
 - **Approbation obligatoire** : après la confirmation de l'email par code, tout compte (créé par lui-même ou par un Super Admin) reste « en attente » jusqu'à l'approbation du Super Admin.
 - **Prix en euros (€)** : saisie `65` ou `65,50`, affichée « 65 € ». Les anciens prix en Ariary sont convertis automatiquement (1 € ≈ 5 000 Ar) ; pour Supabase, relancez la section 8 de `supabase/schema.sql`.
 - **Descriptions** : le Super Admin modifie la description de chaque produit depuis l'onglet « Descriptions » (action enregistrée dans l'historique).
+
+
+## Mise à jour : interface client, mode Admin/Super Admin, description du site, codes par email
+
+- **Interface client** : bouton « Interface client » dans la barre du haut et le menu de l'admin et du super admin. Sur le site client, un bouton flottant **« Retour à l'administration »** n'apparaît que si une session admin est active.
+- **Bascule** : le Super Admin utilise « Passer en mode Admin » (menu Super Admin) et « Revenir en mode Super Admin » (menu Admin, visible seulement pour lui).
+- **Description du site** : le Super Admin modifie l'accroche et la description (accueil, pied de page, description du site) depuis l'onglet « Description du site ». La description des produits reste gérée par l'admin dans la fiche produit. Relancez la section 9 de `supabase/schema.sql` (Supabase).
+- **Coordonnées bancaires supprimées** : seul le QR Code de paiement est affiché et configurable.
+- **Email avec un CODE, pas un lien** : collez les modèles du dossier `supabase/email-templates/` dans Supabase (*Authentication → Email Templates*) : **Confirm signup**, **Magic Link** (connexion par code) et **Reset Password**. Ils utilisent `{{ .Token }}` et ne contiennent aucun `{{ .ConfirmationURL }}`. Pour EmailJS, utilisez `emailjs-template.html`.

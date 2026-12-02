@@ -79,10 +79,11 @@ export interface StoreSettingsDTO {
   id: string;
   whatsappNumber: string;
   email: string;
-  bankName: string;
-  bankAccount: string;
-  bankBeneficiary: string;
   qrCodePath: string;
+  /** Accroche affichée sur l'accueil et le pied de page (modifiable par le Super Admin). */
+  siteTagline: string;
+  /** Description du site affichée sur l'accueil et le pied de page (modifiable par le Super Admin). */
+  siteDescription: string;
   socialLinks: SocialLinks;
   updatedAt: string;
 }

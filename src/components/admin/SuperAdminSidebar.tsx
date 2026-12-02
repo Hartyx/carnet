@@ -4,11 +4,12 @@ import {
   ExternalLink,
   FileText,
   History,
+  Store,
   Receipt,
   ShieldCheck,
   X,
 } from "lucide-react";
-import { SUPER_ADMIN_ROUTES } from "../../lib/routes";
+import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
 import { listAllAdminProfiles } from "../../services/adminAuthService";
 
 interface SuperAdminSidebarProps {
@@ -18,7 +19,7 @@ interface SuperAdminSidebarProps {
 
 const LINKS = [
   { to: SUPER_ADMIN_ROUTES.approvals, label: "Comptes & habilitations", icon: ShieldCheck },
-  { to: SUPER_ADMIN_ROUTES.descriptions, label: "Descriptions produits", icon: FileText },
+  { to: SUPER_ADMIN_ROUTES.site, label: "Description du site", icon: FileText },
   { to: SUPER_ADMIN_ROUTES.history, label: "Historique d'activité", icon: History },
   { to: SUPER_ADMIN_ROUTES.transactions, label: "Transactions", icon: Receipt },
 ] as const;
@@ -94,13 +95,20 @@ export function SuperAdminSidebar({
         </nav>
       </div>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="space-y-2 border-t border-white/10 p-4">
+        <Link
+          to={ADMIN_ROUTES.dashboard}
+          onClick={onCloseMobile}
+          className="flex items-center justify-between rounded-lg bg-terracotta px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-terracotta-dark"
+        >
+          <span>Passer en mode Admin</span>
+          <Store className="h-3.5 w-3.5" />
+        </Link>
         <Link
           to="/"
-          target="_blank"
           className="flex items-center justify-between rounded-lg border border-white/15 px-4 py-3 text-xs font-medium uppercase tracking-[0.14em] text-beige/90 transition-colors hover:bg-white/10 hover:text-white"
         >
-          <span>Voir le site public</span>
+          <span>Voir l&apos;interface client</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
       </div>

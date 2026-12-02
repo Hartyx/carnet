@@ -28,7 +28,7 @@ import { AdminProductFormPage } from "./pages/admin/AdminProductFormPage";
 import { AdminSettingsPage } from "./pages/admin/AdminSettingsPage";
 import { SuperAdminLoginPage } from "./pages/admin/SuperAdminLoginPage";
 import { SuperAdminApprovalsPage } from "./pages/admin/SuperAdminApprovalsPage";
-import { SuperAdminDescriptionsPage } from "./pages/admin/SuperAdminDescriptionsPage";
+import { SuperAdminSitePage } from "./pages/admin/SuperAdminSitePage";
 import { SuperAdminHistoryPage } from "./pages/admin/SuperAdminHistoryPage";
 import { SuperAdminTransactionsPage } from "./pages/admin/SuperAdminTransactionsPage";
 
@@ -84,8 +84,8 @@ export function App(): JSX.Element {
                 element={<SuperAdminApprovalsPage />}
               />
               <Route
-                path="descriptions"
-                element={<SuperAdminDescriptionsPage />}
+                path="description-site"
+                element={<SuperAdminSitePage />}
               />
               <Route path="historique" element={<SuperAdminHistoryPage />} />
               <Route

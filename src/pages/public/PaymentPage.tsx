@@ -44,11 +44,11 @@ export function PaymentPage(): JSX.Element {
           <div className="border border-beige bg-white p-6">
             <span className="font-serif text-3xl text-terracotta">02.</span>
             <h2 className="mt-2 font-serif text-xl text-noir">
-              Réglez par virement ou QR Code
+              Réglez par QR Code
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-marron/80">
               Effectuez le virement vers le compte officiel CARNET en scannant
-              le QR Code bancaire ou en copiant le RIB ci-dessous.
+              le QR Code ci-dessous, qui contient déjà toutes les informations du compte.
             </p>
           </div>
 
@@ -68,9 +68,6 @@ export function PaymentPage(): JSX.Element {
         <div className="mt-12">
           <QRCodeDisplay
             qrCodePath={settings.qrCodePath}
-            bankName={settings.bankName}
-            bankAccount={settings.bankAccount}
-            bankBeneficiary={settings.bankBeneficiary}
           />
         </div>
 

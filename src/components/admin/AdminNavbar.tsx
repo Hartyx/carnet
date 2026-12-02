@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Loader2, LogOut, Menu, ShieldCheck } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ExternalLink, Loader2, LogOut, Menu, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -16,15 +16,15 @@ export function AdminNavbar({
 }: AdminNavbarProps): JSX.Element {
   const { adminProfile, isSuperAdmin, signOut } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const inSuperArea = pathname.startsWith(SUPER_ADMIN_ROUTES.base);
   const [loggingOut, setLoggingOut] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleLogout = async (): Promise<void> => {
     setLoggingOut(true);
     try {
-      const wasSuperAdminArea = window.location.pathname.startsWith(
-        SUPER_ADMIN_ROUTES.base
-      );
+      const wasSuperAdminArea = inSuperArea;
       await signOut();
       setConfirmOpen(false);
       navigate(
@@ -49,7 +49,11 @@ export function AdminNavbar({
         </button>
 
         <span className="text-xs font-medium uppercase tracking-[0.16em] text-marron/70">
-          {isSuperAdmin ? "Espace Super Administrateur" : "Espace privé CARNET"}
+          {inSuperArea
+            ? "Espace Super Administrateur"
+            : isSuperAdmin
+              ? "Espace privé CARNET — mode Admin"
+              : "Espace privé CARNET"}
         </span>
 
         {isSuperAdmin && (
@@ -69,6 +73,14 @@ export function AdminNavbar({
           )}
           <p className="text-[11px] text-marron/80">{adminEmail}</p>
         </div>
+
+        <Link
+          to="/"
+          className="hidden items-center gap-2 rounded-lg border border-terracotta/40 px-3.5 py-2 text-xs font-medium text-terracotta transition-colors hover:bg-terracotta hover:text-white md:inline-flex"
+        >
+          <ExternalLink className="h-3.5 w-3.5" />
+          <span>Interface client</span>
+        </Link>
 
         <button
           type="button"

@@ -17,11 +17,6 @@ export function AdminSettingsPage(): JSX.Element {
 
   const [whatsappNumber, setWhatsappNumber] = useState(settings.whatsappNumber);
   const [email, setEmail] = useState(settings.email);
-  const [bankName, setBankName] = useState(settings.bankName);
-  const [bankAccount, setBankAccount] = useState(settings.bankAccount);
-  const [bankBeneficiary, setBankBeneficiary] = useState(
-    settings.bankBeneficiary
-  );
   const [qrCodePath, setQrCodePath] = useState(settings.qrCodePath);
   const [instagram, setInstagram] = useState(
     settings.socialLinks.instagram ?? ""
@@ -46,9 +41,6 @@ export function AdminSettingsPage(): JSX.Element {
   useEffect(() => {
     setWhatsappNumber(settings.whatsappNumber);
     setEmail(settings.email);
-    setBankName(settings.bankName);
-    setBankAccount(settings.bankAccount);
-    setBankBeneficiary(settings.bankBeneficiary);
     setQrCodePath(settings.qrCodePath);
     setInstagram(settings.socialLinks.instagram ?? "");
     setFacebook(settings.socialLinks.facebook ?? "");
@@ -91,9 +83,6 @@ export function AdminSettingsPage(): JSX.Element {
       await updateStoreSettings({
         whatsappNumber: whatsappNumber.trim(),
         email: email.trim(),
-        bankName: bankName.trim(),
-        bankAccount: bankAccount.trim(),
-        bankBeneficiary: bankBeneficiary.trim(),
         qrCodePath,
         socialLinks: {
           instagram: instagram.trim() || undefined,
@@ -203,61 +192,8 @@ export function AdminSettingsPage(): JSX.Element {
         {/* Informations bancaires + QR Code */}
         <section className="space-y-6 rounded-2xl border border-beige bg-white p-6 shadow-card sm:p-8">
           <h2 className="font-serif text-2xl text-noir">
-            Paiement bancaire &amp; QR Code
+            QR Code de paiement
           </h2>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="bankName"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-marron"
-              >
-                Nom de la banque *
-              </label>
-              <input
-                id="bankName"
-                type="text"
-                required
-                value={bankName}
-                onChange={(e) => setBankName(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-beige bg-creme/30 px-4 py-3 text-sm text-noir focus:border-terracotta focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="bankBeneficiary"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-marron"
-              >
-                Nom du bénéficiaire *
-              </label>
-              <input
-                id="bankBeneficiary"
-                type="text"
-                required
-                value={bankBeneficiary}
-                onChange={(e) => setBankBeneficiary(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-beige bg-creme/30 px-4 py-3 text-sm text-noir focus:border-terracotta focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="bankAccount"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-marron"
-              >
-                Numéro de compte / RIB / IBAN *
-              </label>
-              <input
-                id="bankAccount"
-                type="text"
-                required
-                value={bankAccount}
-                onChange={(e) => setBankAccount(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-beige bg-creme/30 px-4 py-3 font-mono text-sm text-noir focus:border-terracotta focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
 
           {/* QR Code */}
           <div className="rounded-xl border border-beige bg-creme/50 p-5">

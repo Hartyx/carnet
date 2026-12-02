@@ -559,3 +559,28 @@ where price ~* '(^|[^a-z])ar([^a-z]|$)'
   and regexp_replace(price, '[^0-9]', '', 'g') <> '';
 
 update public.products set price = '96 €' where slug = 'tableau-relief-terres-imerina' and price !~ '€';
+
+-- =============================================================================
+-- 9. Description du site (modifiable uniquement par le Super Admin)
+-- =============================================================================
+alter table public.store_settings add column if not exists site_tagline text not null default 'L''art de Madagascar, chez vous.';
+alter table public.store_settings add column if not exists site_description text not null default 'CARNET réunit des tableaux décoratifs et des pots sculpturaux façonnés à la main par les artisans de la Grande Île. Des matières naturelles, une élégance minérale et des pièces singulières pensées pour sublimer les intérieurs d''ici et d''ailleurs.';
+
+create or replace function public.protect_site_content()
+returns trigger
+language plpgsql
+as $$
+begin
+  if (new.site_tagline is distinct from old.site_tagline
+      or new.site_description is distinct from old.site_description)
+     and not public.is_super_admin() then
+    raise exception 'Seul le Super Administrateur peut modifier la description du site.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_protect_site_content on public.store_settings;
+create trigger trg_protect_site_content
+  before update on public.store_settings
+  for each row execute function public.protect_site_content();

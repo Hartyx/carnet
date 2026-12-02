@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, Outlet } from "react-router-dom";
 import { ArrowLeft, Loader2, ShieldAlert } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { rememberArea } from "../../lib/adminArea";
 import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
 import { SuperAdminSidebar } from "./SuperAdminSidebar";
 import { AdminNavbar } from "./AdminNavbar";
@@ -9,6 +10,10 @@ import { AdminNavbar } from "./AdminNavbar";
 export function ProtectedSuperAdminLayout(): JSX.Element {
   const { adminProfile, adminEmail, isSuperAdmin, loading } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    rememberArea("super");
+  }, []);
 
   if (loading) {
     return (

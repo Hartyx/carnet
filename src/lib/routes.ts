@@ -41,7 +41,7 @@ export const SUPER_ADMIN_ROUTES = {
   base: SUPER_ADMIN_BASE_PATH,
   login: `${SUPER_ADMIN_BASE_PATH}/connexion`,
   approvals: `${SUPER_ADMIN_BASE_PATH}/habilitations`,
-  descriptions: `${SUPER_ADMIN_BASE_PATH}/descriptions`,
+  site: `${SUPER_ADMIN_BASE_PATH}/description-site`,
   history: `${SUPER_ADMIN_BASE_PATH}/historique`,
   transactions: `${SUPER_ADMIN_BASE_PATH}/transactions`,
 } as const;

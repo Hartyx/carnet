@@ -236,9 +236,6 @@ export function CartPage(): JSX.Element {
           </div>
           <QRCodeDisplay
             qrCodePath={settings.qrCodePath}
-            bankName={settings.bankName}
-            bankAccount={settings.bankAccount}
-            bankBeneficiary={settings.bankBeneficiary}
             productPrice={total > 0 ? totalLabel : undefined}
           />
         </section>

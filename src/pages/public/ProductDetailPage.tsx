@@ -219,22 +219,18 @@ export function ProductDetailPage(): JSX.Element {
               Acheter cette création • {product.name}
             </span>
             <h2 className="mt-2 font-serif text-3xl text-noir sm:text-4xl">
-              QR Code de paiement &amp; coordonnées bancaires
+              QR Code de paiement
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-marron/85 sm:text-base">
               Pour acquérir <strong>« {product.name} »</strong>
               {hasPrice ? ` (${product.price})` : ""}, scannez le QR Code
-              bancaire ci-dessous depuis votre application bancaire mobile (ou
-              utilisez les coordonnées de virement), puis envoyez votre
+              ci-dessous depuis votre application bancaire mobile, puis envoyez votre
               confirmation sur WhatsApp pour organiser la livraison.
             </p>
           </div>
 
           <QRCodeDisplay
             qrCodePath={settings.qrCodePath}
-            bankName={settings.bankName}
-            bankAccount={settings.bankAccount}
-            bankBeneficiary={settings.bankBeneficiary}
             productPrice={product.price}
           />
         </section>

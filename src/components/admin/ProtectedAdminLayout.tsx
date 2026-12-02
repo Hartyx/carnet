@@ -1,14 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
+import { rememberArea } from "../../lib/adminArea";
+import { ADMIN_ROUTES } from "../../lib/routes";
 import { AdminSidebar } from "./AdminSidebar";
 import { AdminNavbar } from "./AdminNavbar";
 
 export function ProtectedAdminLayout(): JSX.Element {
-  const { adminProfile, adminEmail, isSuperAdmin, loading } = useAuth();
+  const { adminProfile, adminEmail, loading } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    rememberArea("admin");
+  }, []);
 
   if (loading) {
     return (
@@ -25,11 +30,6 @@ export function ProtectedAdminLayout(): JSX.Element {
     !adminProfile.emailVerified
   ) {
     return <Navigate to={ADMIN_ROUTES.login} replace />;
-  }
-
-  // Espaces séparés : un Super Admin travaille uniquement dans son propre espace
-  if (isSuperAdmin) {
-    return <Navigate to={SUPER_ADMIN_ROUTES.approvals} replace />;
   }
 
   return (

@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useStoreSettings } from "../../context/StoreContext";
 
 export function Hero(): JSX.Element {
+  const { settings } = useStoreSettings();
   return (
     <section className="relative overflow-hidden bg-creme">
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-12 lg:px-12">
@@ -12,14 +14,11 @@ export function Hero(): JSX.Element {
             </span>
 
             <h1 className="mt-5 font-serif text-4xl font-normal leading-[1.12] text-noir sm:text-5xl lg:text-[3.4rem]">
-              L&apos;art de Madagascar, chez vous.
+              {settings.siteTagline}
             </h1>
 
             <p className="mt-6 text-base leading-relaxed text-marron/90 sm:text-lg">
-              CARNET réunit des tableaux décoratifs et des pots sculpturaux
-              façonnés à la main par les artisans de la Grande Île. Des matières
-              naturelles, une élégance minérale et des pièces singulières
-              pensées pour sublimer les intérieurs d&apos;ici et d&apos;ailleurs.
+              {settings.siteDescription}
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">

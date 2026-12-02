@@ -114,7 +114,7 @@ const ALREADY_USED_MESSAGE =
   "Cet email est déjà utilisé : un compte existe déjà avec cette adresse. Connectez-vous ou utilisez « Mot de passe oublié ».";
 
 const SUPER_ADMIN_USE_PRIVATE_LINK =
-  "Ce compte est un compte Super Administrateur : il n'a pas accès à l'espace administrateur. Utilisez votre lien d'accès privé Super Admin.";
+  "Ce compte est un compte Super Administrateur : connectez-vous par votre lien d'accès privé Super Admin, puis utilisez « Passer en mode Admin ».";
 
 const AUTH_NOTICE_KEY = "carnet_auth_notice";
 

@@ -21,10 +21,10 @@ export const INITIAL_SETTINGS: StoreSettingsDTO = {
   id: "singleton",
   whatsappNumber: "+261340000000",
   email: "contact@carnet-madagascar.com",
-  bankName: "BNI Madagascar / BOA Madagascar",
-  bankAccount: "00005 00001 01234567890 42",
-  bankBeneficiary: "CARNET ARTISANAT SARL",
   qrCodePath: "/images/qr-banque-demo.svg",
+  siteTagline: "L'art de Madagascar, chez vous.",
+  siteDescription:
+    "CARNET réunit des tableaux décoratifs et des pots sculpturaux façonnés à la main par les artisans de la Grande Île. Des matières naturelles, une élégance minérale et des pièces singulières pensées pour sublimer les intérieurs d'ici et d'ailleurs.",
   socialLinks: {
     instagram: "https://instagram.com/carnet.madagascar",
     facebook: "https://facebook.com/carnet.madagascar",

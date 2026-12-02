@@ -41,12 +41,10 @@ export function Footer(): JSX.Element {
               />
             </Link>
             <p className="mt-4 font-serif text-lg italic text-beige/90">
-              « L&apos;art de Madagascar, chez vous. »
+              « {settings.siteTagline} »
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-beige/75">
-              Maison dédiée à la décoration artisanale malgache. Tableaux
-              texturés, pots sculpturaux et pièces de caractère façonnés à la
-              main par nos maîtres artisans à Madagascar.
+              {settings.siteDescription}
             </p>
           </div>
 

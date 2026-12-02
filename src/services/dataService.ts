@@ -128,7 +128,7 @@ function readLocalSettings(): StoreSettingsDTO {
       localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(INITIAL_SETTINGS));
       return { ...INITIAL_SETTINGS };
     }
-    return JSON.parse(raw) as StoreSettingsDTO;
+    return { ...INITIAL_SETTINGS, ...(JSON.parse(raw) as StoreSettingsDTO) };
   } catch {
     return { ...INITIAL_SETTINGS };
   }
@@ -647,46 +647,6 @@ export async function updateProduct(
   return updated;
 }
 
-export async function updateProductDescription(
-  id: string,
-  rawDescription: string
-): Promise<ProductDTO> {
-  const description = rawDescription.trim();
-  if (description.length < 10) {
-    throw new Error("La description doit contenir au moins 10 caractères.");
-  }
-  const previous = await getAdminProductById(id);
-  if (!previous) throw new Error("Produit introuvable.");
-
-  let updated: ProductDTO;
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from("products")
-      .update({ description })
-      .eq("id", id)
-      .select(PRODUCT_SELECT)
-      .single();
-    if (error || !data) {
-      throw new Error(error?.message ?? "Impossible d'enregistrer la description.");
-    }
-    updated = mapSupabaseProduct(data as unknown as SupabaseProductRow);
-  } else {
-    updated = { ...previous, description, updatedAt: new Date().toISOString() };
-    writeLocalProducts(
-      readLocalProducts().map((p) => (p.id === id ? updated : p))
-    );
-  }
-
-  await logActivity({
-    action: "product_updated",
-    entityType: "product",
-    entityId: id,
-    entityLabel: updated.name,
-    details: "Description modifiée par le Super Admin",
-  });
-  return updated;
-}
-
 export async function deleteProduct(id: string): Promise<void> {
   const existing = await getAdminProductById(id);
 
@@ -742,12 +702,11 @@ export async function fetchStoreSettings(): Promise<StoreSettingsDTO> {
           data.whatsapp_number ?? INITIAL_SETTINGS.whatsappNumber
         ),
         email: String(data.email ?? INITIAL_SETTINGS.email),
-        bankName: String(data.bank_name ?? INITIAL_SETTINGS.bankName),
-        bankAccount: String(data.bank_account ?? INITIAL_SETTINGS.bankAccount),
-        bankBeneficiary: String(
-          data.bank_beneficiary ?? INITIAL_SETTINGS.bankBeneficiary
-        ),
         qrCodePath: String(data.qr_code_path ?? ""),
+        siteTagline: String(data.site_tagline || INITIAL_SETTINGS.siteTagline),
+        siteDescription: String(
+          data.site_description || INITIAL_SETTINGS.siteDescription
+        ),
         socialLinks: parseSocialLinks(data.social_links),
         updatedAt: String(data.updated_at ?? new Date().toISOString()),
       };
@@ -759,7 +718,10 @@ export async function fetchStoreSettings(): Promise<StoreSettingsDTO> {
 }
 
 export async function updateStoreSettings(
-  next: Omit<StoreSettingsDTO, "id" | "updatedAt">
+  next: Omit<
+    StoreSettingsDTO,
+    "id" | "updatedAt" | "siteTagline" | "siteDescription"
+  >
 ): Promise<StoreSettingsDTO> {
   const previous = await fetchStoreSettings();
 
@@ -770,9 +732,6 @@ export async function updateStoreSettings(
         id: "singleton",
         whatsapp_number: next.whatsappNumber.trim(),
         email: next.email.trim(),
-        bank_name: next.bankName.trim(),
-        bank_account: next.bankAccount.trim(),
-        bank_beneficiary: next.bankBeneficiary.trim(),
         qr_code_path: next.qrCodePath.trim(),
         social_links: next.socialLinks,
       })
@@ -801,18 +760,20 @@ export async function updateStoreSettings(
       id: "singleton",
       whatsappNumber: String(data.whatsapp_number),
       email: String(data.email),
-      bankName: String(data.bank_name),
-      bankAccount: String(data.bank_account),
-      bankBeneficiary: String(data.bank_beneficiary),
       qrCodePath: String(data.qr_code_path ?? ""),
+      siteTagline: String(data.site_tagline || INITIAL_SETTINGS.siteTagline),
+      siteDescription: String(
+        data.site_description || INITIAL_SETTINGS.siteDescription
+      ),
       socialLinks: parseSocialLinks(data.social_links),
       updatedAt: String(data.updated_at),
     };
   }
 
   const updated: StoreSettingsDTO = {
-    id: "singleton",
+    ...previous,
     ...next,
+    id: "singleton",
     updatedAt: new Date().toISOString(),
   };
   writeLocalSettings(updated);
@@ -824,4 +785,49 @@ export async function updateStoreSettings(
     details: "Coordonnées, banque, QR code ou réseaux sociaux modifiés",
   });
   return updated;
+}
+
+/** Description du site : réservée au Super Admin (contrôlé aussi côté base de données). */
+export async function updateSiteContent(input: {
+  siteTagline: string;
+  siteDescription: string;
+}): Promise<StoreSettingsDTO> {
+  const siteTagline = input.siteTagline.trim();
+  const siteDescription = input.siteDescription.trim();
+  if (siteTagline.length < 3) {
+    throw new Error("L'accroche doit contenir au moins 3 caractères.");
+  }
+  if (siteDescription.length < 20) {
+    throw new Error("La description du site doit contenir au moins 20 caractères.");
+  }
+
+  const previous = await fetchStoreSettings();
+  let result: StoreSettingsDTO;
+
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase.from("store_settings").upsert({
+      id: "singleton",
+      site_tagline: siteTagline,
+      site_description: siteDescription,
+    });
+    if (error) throw new Error(error.message);
+    result = { ...previous, siteTagline, siteDescription };
+  } else {
+    result = {
+      ...previous,
+      siteTagline,
+      siteDescription,
+      updatedAt: new Date().toISOString(),
+    };
+    writeLocalSettings(result);
+  }
+
+  await logActivity({
+    action: "settings_updated",
+    entityType: "settings",
+    entityId: "singleton",
+    entityLabel: "Description du site",
+    details: "Accroche et description du site modifiées par le Super Admin",
+  });
+  return result;
 }

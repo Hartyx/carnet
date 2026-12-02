@@ -5,9 +5,11 @@ import {
   Package,
   PlusCircle,
   Settings,
+  ShieldCheck,
   X,
 } from "lucide-react";
-import { ADMIN_ROUTES } from "../../lib/routes";
+import { useAuth } from "../../context/AuthContext";
+import { ADMIN_ROUTES, SUPER_ADMIN_ROUTES } from "../../lib/routes";
 
 interface AdminSidebarProps {
   mobileOpen: boolean;
@@ -46,6 +48,7 @@ export function AdminSidebar({
   onCloseMobile,
 }: AdminSidebarProps): JSX.Element {
   const { pathname } = useLocation();
+  const { isSuperAdmin } = useAuth();
   const isLinkActive = (to: string, exact: boolean): boolean => {
     if (exact) return pathname === to;
     if (to === ADMIN_ROUTES.products && pathname === ADMIN_ROUTES.productNew) {
@@ -105,13 +108,22 @@ export function AdminSidebar({
         </nav>
       </div>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="space-y-2 border-t border-white/10 p-4">
+        {isSuperAdmin && (
+          <Link
+            to={SUPER_ADMIN_ROUTES.approvals}
+            onClick={onCloseMobile}
+            className="flex items-center justify-between rounded-lg bg-amber-600 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-amber-700"
+          >
+            <span>Revenir en mode Super Admin</span>
+            <ShieldCheck className="h-3.5 w-3.5" />
+          </Link>
+        )}
         <Link
           to="/"
-          target="_blank"
           className="flex items-center justify-between rounded-lg border border-white/15 px-4 py-3 text-xs font-medium uppercase tracking-[0.14em] text-beige/90 transition-colors hover:bg-white/10 hover:text-white"
         >
-          <span>Voir le site public</span>
+          <span>Voir l&apos;interface client</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
       </div>
